@@ -22,17 +22,14 @@ jobs:
 
   frontend:
     name: Operations console (React)
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend
+    # Windows, like the launchers: the workspace lock file only resolves the Windows bundler binary.
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: frontend/package-lock.json
       - run: npm ci
-      - run: npm run typecheck
+      - run: npm run typecheck --workspace frontend
       - run: npm run build
