@@ -368,6 +368,7 @@ def test_first_entry_links_to_genesis():
     with tempfile.TemporaryDirectory() as tmp:
         trail = AuditTrail(Path(tmp) / "a.jsonl", session_id="s")
         assert trail.entries[0].prev_hash == GENESIS
+        trail.close()
 
 
 def test_each_entry_links_to_the_previous():
@@ -377,6 +378,7 @@ def test_each_entry_links_to_the_previous():
         trail.action("recognised", "insert")
         for i in range(1, len(trail.entries)):
             assert trail.entries[i].prev_hash == trail.entries[i - 1].entry_hash
+        trail.close()
 
 
 def test_editing_a_message_breaks_the_chain():
@@ -427,6 +429,7 @@ def test_event_levels_are_counted():
         for level in (EventLevel.PERCEPTION, EventLevel.INTERACTION,
                       EventLevel.ACTION, EventLevel.PROTOCOL):
             assert counts.get(level.value, 0) >= 1
+        trail.close()
 
 
 def test_head_hash_changes_with_every_entry():
@@ -435,6 +438,7 @@ def test_head_hash_changes_with_every_entry():
         first = trail.head
         trail.action("x", "y")
         assert trail.head != first
+        trail.close()
 
 
 def test_checksums_for_model_provenance():

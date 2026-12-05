@@ -50,7 +50,7 @@ export default function MicrogravityStatus() {
               value={m.value}
               icon={<Icon className="w-4 h-4" />}
               variant="success"
-              change="NOMINAL"
+              trend="NOMINAL"
             />
           );
         })}

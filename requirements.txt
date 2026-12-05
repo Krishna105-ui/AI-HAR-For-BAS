@@ -22,6 +22,9 @@ onnxruntime>=1.17,<2
 # Offline text-to-speech for the voice alerts (SAPI5 on Windows).
 pyttsx3>=2.90,<3
 
+# Protocol state machine used by the src/har pipeline (src/har/fsm/protocol_fsm.py).
+transitions>=0.9.1,<1
+
 # Offline microphone command input and local Whisper transcription.
 SpeechRecognition>=3.10,<4
 faster-whisper>=1.1,<2

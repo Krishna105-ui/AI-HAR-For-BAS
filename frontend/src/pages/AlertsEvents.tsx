@@ -84,7 +84,7 @@ export default function AlertsEvents() {
           label="Total Telemetry Events"
           value={summary?.total ?? 0}
           icon={<Bell className="w-4 h-4" />}
-          change="+12/hr"
+          trend="+12/hr"
         />
         <KpiCard
           label="Active Alarms"

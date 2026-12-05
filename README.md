@@ -9,6 +9,8 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![React](https://img.shields.io/badge/React-18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![Offline](https://img.shields.io/badge/Inference-Offline-success?style=for-the-badge)](#offline-and-safety-design)
+[![CI](https://img.shields.io/github/actions/workflow/status/Krishna105-ui/AI-HAR-For-BAS/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/Krishna105-ui/AI-HAR-For-BAS/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
 [Overview](#overview) • [Architecture](#system-architecture) • [Repository Guide](#repository-guide) • [Run](#run-the-project) • [Configuration](#configuration) • [API](#api-reference) • [Tests](#testing)
 
@@ -278,7 +280,7 @@ Backend settings are read from `.env` through `backend/config.py`. The important
 - `models/exported/best.pt` — YOLO weights used by the compatibility HAR pipeline.
 - `models/objects/objects.onnx` — ONNX object detector used by the AEGIS pipeline.
 - `models/gesture_recognizer.task` — MediaPipe gesture recognition task model.
-- `models/voice/` — bundled local voice model assets.
+- `models/voice/` — local faster-whisper voice model (not in the repository: place `model.bin`, `config.json`, `tokenizer.json` and `vocabulary.txt` there to enable voice commands).
 - `datasets/red_blue_synth/` — synthetic red/blue-box images and YOLO labels.
 - `data/tool_detection/` and `data/sih_box_experiment/` — project-specific detection data layouts.
 
@@ -336,6 +338,8 @@ npm run typecheck
 npm run build
 ```
 
+CI runs the full suite on Windows (Python 3.11) and type-checks and builds the operations console on every push.
+
 The test coverage includes protocol transitions, safety blocking and recovery, fusion evidence, rack-frame geometry, configuration, local output, ONNX export, detection, and end-to-end smoke paths.
 
 ---
@@ -362,3 +366,15 @@ The test coverage includes protocol transitions, safety blocking and recovery, f
 | `docs/OBJECT_DETECTION.md` | Object detection workflow and model use |
 | `docs/ROUND2_IMPLEMENTATION_PLAN.md` | Round-two engineering plan |
 | `AI_HAR_Architecture_and_Roadmap.md` | Project roadmap |
+
+---
+
+## Origin
+
+Built as a Smart India Hackathon 2026 entry for problem statement SIH26174. The full commit
+history of the original repository, [Pranvkumar/AI-HAR-For-BAS](https://github.com/Pranvkumar/AI-HAR-For-BAS),
+is preserved here.
+
+## License
+
+Released under the [MIT License](LICENSE).

@@ -4,7 +4,7 @@ interface KpiCardProps {
   label: string;
   value: string | number;
   icon?: ReactNode;
-  variant?: 'default' | 'accent' | 'success' | 'warning' | 'violet';
+  variant?: 'default' | 'accent' | 'success' | 'warning' | 'violet' | 'critical';
   subtitle?: string;
   trend?: string;
 }
@@ -52,6 +52,13 @@ const variantStyles: Record<
     glow: 'hover:shadow-[0_0_20px_-3px_rgba(139,92,246,0.35)]',
     iconBg: 'bg-violetx-500/15 border-violetx-400/30',
     iconColor: 'text-violetx-400',
+    valueColor: 'text-white',
+  },
+  critical: {
+    border: 'border-redx-500/25 hover:border-redx-400/50',
+    glow: 'hover:shadow-[0_0_20px_-3px_rgba(239,68,68,0.35)]',
+    iconBg: 'bg-redx-500/15 border-redx-400/30',
+    iconColor: 'text-redx-400',
     valueColor: 'text-white',
   },
 };
