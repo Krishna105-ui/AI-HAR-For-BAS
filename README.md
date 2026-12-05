@@ -201,7 +201,7 @@ AI-HAR-For-BAS/
 
 The complete offline bundle (source, trained models, datasets and Windows launchers) is
 attached to the [latest release](https://github.com/Krishna105-ui/AI-HAR-For-BAS/releases/latest)
-as `AI-HAR-For-BAS-offline.zip`. Extract it and run `INSTALL.bat`, then `START.bat`.
+as `AI-HAR-For-BAS-offline.zip` (the same file is in the repository root). Extract it and run `INSTALL.bat`, then `START.bat`.
 
 ### Prerequisites
 

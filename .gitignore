@@ -73,9 +73,8 @@ storage/*.db
 **/.impeccable/live/*.png
 # impeccable-ignore-end
 
-# Local tooling and release bundles, kept out of the repository
+# Local AI-assistant tooling, kept out of the repository
 .agents/
 .impeccable/
 impeccable.cmd
 impeccable.ps1
-*-offline.zip
